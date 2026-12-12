@@ -5,6 +5,13 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+- Bump `phpstan/phpstan` to 2.4.0 and `rector/rector` to 2.9.4 and group them in Dependabot
+  (`php-static-analysis`); migrate `rector.php` from the deprecated `LevelSetList::UP_TO_PHP_81`
+  to `withPhpSets(php81: true)` (PHP 8.1 ceiling unchanged, no `src/`/`tests/` code changes),
+  and update transitive `symfony/filesystem` to 6.4.50 in `composer.lock` to fix CVE-2026-135803
+  found by `composer audit` (`composer.json` version ranges unchanged).
+
 ## [0.1.0] - 2026-10-02
 
 First release: a PHP 8.1+ library that tells whether it is dark at a given location and time, with sunrise, sunset, twilight phases, day length and polar day/night handling (NOAA and Meeus calculators).
